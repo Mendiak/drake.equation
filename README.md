@@ -27,9 +27,9 @@ Zero runtime dependencies. All code is vanilla ES6+.
 
 - **JavaScript (ES6+)** — Modular global-scope architecture
 - **CSS3** — Custom properties, Grid/Flexbox, mobile-first responsive design
-- **Three.js** — WebGL galaxy rendering (loaded from CDN)
-- **Chart.js** — Sensitivity and funnel chart rendering (loaded from CDN)
-- **Lucide** — SVG icon library (loaded from CDN)
+- **Three.js** — WebGL galaxy rendering (self-hosted in `src/vendor/`)
+- **Chart.js** — Sensitivity and funnel chart rendering (self-hosted in `src/vendor/`)
+- **Lucide** — SVG icon library (self-hosted in `src/vendor/`)
 
 ### Dev Dependencies
 
@@ -59,6 +59,7 @@ drake.equation/
 │   │   ├── ui/                   # dom-updates, chart-utils, slider-utils, disclaimer, a11y
 │   │   ├── features/             # nasa-exoplanets.js, galaxy/{state,scene,interaction,simulation}
 │   │   └── i18n/                 # i18n.js, translations.js (EN/ES dictionaries)
+│   ├── vendor/                   # Self-hosted Chart.js, Lucide and Three.js
 │   └── assets/images/            # favicon, apple-touch-icon, Open Graph image
 ├── content/
 │   ├── articles.mjs              # Long-form guide copy (EN/ES) — source for the eight guide pages

@@ -702,7 +702,7 @@ export function populateFullscreenParams() {
     const container = document.getElementById('fullscreen-params');
     if (!container) return;
 
-    container.innerHTML = '';
+    container.replaceChildren();
 
     const presetsSection = document.createElement('div');
     presetsSection.className = 'fullscreen-presets-section';

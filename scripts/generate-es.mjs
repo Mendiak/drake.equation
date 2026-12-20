@@ -182,6 +182,9 @@ const HEAD_REPLACEMENTS = [
     ['href="./assets/images/favicon.png"', 'href="../assets/images/favicon.png"'],
     ['href="./assets/images/apple-touch-icon.png"', 'href="../assets/images/apple-touch-icon.png"'],
     ['<script type="module" src="js/app.js"></script>', '<script type="module" src="../js/app.js"></script>'],
+    ['"three": "./vendor/three.module.min.js"', '"three": "../vendor/three.module.min.js"'],
+    ['<script defer src="./vendor/chart.umd.min.js"></script>', '<script defer src="../vendor/chart.umd.min.js"></script>'],
+    ['<script defer src="./vendor/lucide.min.js"></script>', '<script defer src="../vendor/lucide.min.js"></script>'],
     // Guide cards and FAQ links point at the Spanish articles.
     ['href="./what-is-the-drake-equation/"', 'href="./que-es-la-ecuacion-de-drake/"'],
     ['href="./drake-equation-estimates/"', 'href="./estimaciones-ecuacion-de-drake/"'],

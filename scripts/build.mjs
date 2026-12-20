@@ -75,7 +75,10 @@ async function* walk(directory) {
 
 async function minifyAssets() {
     let minified = 0;
+    const vendorDir = path.join(dist, 'vendor') + path.sep;
     for await (const file of walk(dist)) {
+        // Third-party bundles are already minified; keep their license headers.
+        if (file.startsWith(vendorDir)) continue;
         const extension = path.extname(file);
         const loader = extension === '.css' ? 'css' : extension === '.js' ? 'js' : null;
         if (!loader) continue;

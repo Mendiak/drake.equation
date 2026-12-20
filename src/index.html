@@ -9,6 +9,7 @@
     <meta name="author" content="Mikel Aramendia">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#ffffff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="canonical" href="https://mendiak.github.io/drake.equation/">
     <link rel="alternate" hreflang="en" href="https://mendiak.github.io/drake.equation/">
     <link rel="alternate" hreflang="es" href="https://mendiak.github.io/drake.equation/es/">
@@ -16,8 +17,6 @@
     <link rel="sitemap" type="application/xml" href="https://mendiak.github.io/drake.equation/sitemap.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preload" as="style"
         href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
@@ -964,19 +963,19 @@
                     Aramendia</a> | <a href="https://github.com/Mendiak/drake.equation" target="_blank" rel="noopener noreferrer"
                     data-i18n="link_source">Source Code</a> | <a href="./methodology/" data-i18n="link_methodology">Methodology &amp; Sources</a> | <a href="#" data-action="toggle-disclaimer" data-i18n="disclaimer_link">About & Disclaimer</a></p>
                     <div style="margin-top: 20px;">
-                    <script async type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="Mendiak" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff"></script>
+                        <a href="https://www.buymeacoffee.com/Mendiak" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a>
                     </div>
         </div>
     </footer>
     <script type="importmap">
         {
             "imports": {
-                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+                "three": "./vendor/three.module.min.js"
             }
         }
     </script>
-    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+    <script defer src="./vendor/chart.umd.min.js"></script>
+    <script defer src="./vendor/lucide.min.js"></script>
     <script type="module" src="js/app.js"></script>
     <script>
         document.getElementById('current-year').textContent = new Date().getFullYear();
