@@ -43,7 +43,7 @@ const JSON_LD_ES = `    <!-- Schema.org JSON-LD -->
                 "browserRequirements": "Requiere JavaScript",
                 "inLanguage": "es",
                 "isAccessibleForFree": true,
-                "dateModified": "2026-10-24",
+                "dateModified": "2026-12-20",
                 "featureList": [
                     "Cálculo en tiempo real de la Ecuación de Drake",
                     "Gráfico de análisis de sensibilidad",

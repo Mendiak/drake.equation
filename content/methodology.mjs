@@ -143,6 +143,8 @@ const galaxyStarsEs = num(GALAXY.stars, 'es');
 export const methodologyArticle = {
     id: 'methodology',
     slugs: { en: 'methodology', es: 'metodologia' },
+    published: '2026-10-26',
+    updated: '2026-10-26',
     en: {
         short: 'Method & sources',
         title: 'Methodology and Sources | Drake Equation',

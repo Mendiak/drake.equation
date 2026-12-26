@@ -10,14 +10,28 @@ import {
     updateConfidenceRange, updateGreatFilterIndicator, currentN
 } from './ui/dom-updates.js';
 import { initChart, updateChart } from './ui/chart-utils.js';
-import {
-    initGalaxySimulation, updateGalaxySimulation, toggleGalaxyFullscreen,
-    updateGalaxyRotation, updateGalaxyTilt, updateGalaxyZoom,
-    updateGalaxyStarSize, resetGalaxyView, applyPresetFromFullscreen,
-    updateParamFromFullscreen, syncFullscreenValues, initGalaxyLegendHandlers,
-    handleFullscreenKeydown, isGalaxyFullscreen
-} from './features/galaxy/simulation.js';
 import { fetchNasaExoplanetData, loadRandomExoplanet, updateExoplanetLanguage } from './features/nasa-exoplanets.js';
+
+// Three.js and the galaxy modules are loaded on demand, when the simulation
+// section approaches the viewport or the visitor opens fullscreen.
+let galaxyApi = null;
+let galaxyLoading = null;
+let pendingGalaxyValues = null;
+
+function loadGalaxy() {
+    if (!galaxyLoading) {
+        galaxyLoading = import('./features/galaxy/simulation.js').then((module) => {
+            galaxyApi = module;
+            module.initGalaxyLegendHandlers();
+            return module;
+        }).catch((error) => {
+            console.warn('Galaxy simulation failed to load:', error);
+            galaxyLoading = null;
+            throw error;
+        });
+    }
+    return galaxyLoading;
+}
 import { toggleDisclaimer } from './ui/disclaimer.js';
 import { trapFocus } from './ui/a11y.js';
 import { track, debounce } from './core/analytics.js';
@@ -89,8 +103,9 @@ function _doValidateAndCalculate() {
 
     animateValue(currentN, N, 800);
 
+    pendingGalaxyValues = currentValues;
     const updates = {
-        galaxy: typeof updateGalaxySimulation === 'function',
+        galaxy: Boolean(galaxyApi),
         galaxyViz: typeof updateGalaxyVisualization === 'function',
         chart: _calcLastParam,
         values: currentValues,
@@ -130,8 +145,8 @@ function _doValidateAndCalculate() {
 }
 
 function _applyNonCriticalUpdates(updates) {
-    if (updates.galaxy) {
-        updateGalaxySimulation(updates.values);
+    if (updates.galaxy && galaxyApi) {
+        galaxyApi.updateGalaxySimulation(updates.values);
     }
     if (updates.galaxyViz) {
         updateGalaxyVisualization(updates.N);
@@ -387,7 +402,7 @@ function _initCritical() {
             trapFocus(tooltipModal, e);
             return;
         }
-        if (!e.defaultPrevented) handleFullscreenKeydown(e);
+        if (!e.defaultPrevented && galaxyApi) galaxyApi.handleFullscreenKeydown(e);
     });
 
     document.getElementById('drake-form').addEventListener('input', (e) => {
@@ -454,7 +469,15 @@ function _initCritical() {
     document.querySelector('.share-btn')?.addEventListener('click', copyShareUrl);
 
     document.querySelectorAll('[data-action="galaxy-fullscreen"]').forEach(el => {
-        el.addEventListener('click', toggleGalaxyFullscreen);
+        el.addEventListener('click', () => {
+            if (galaxyApi) {
+                galaxyApi.toggleGalaxyFullscreen();
+            } else {
+                loadGalaxy()
+                    .then((module) => module.toggleGalaxyFullscreen())
+                    .catch(() => {});
+            }
+        });
     });
 
     const fullscreenTrigger = document.querySelector('.fullscreen-btn-overlay');
@@ -493,64 +516,71 @@ function enhanceExternalLinks() {
 
 function _initGalaxyWhenVisible() {
     const section = document.querySelector('.galaxy-sim-section');
-    if (!section || !('IntersectionObserver' in window)) {
-        initGalaxySimulation();
-        return;
-    }
+    if (!section) return;
 
     let started = false;
+    let observer = null;
+    let fallback = null;
+
     const start = () => {
         if (started) return;
         started = true;
-        observer.disconnect();
+        if (observer) observer.disconnect();
         clearTimeout(fallback);
-        initGalaxySimulation();
+        loadGalaxy().then((module) => {
+            module.initGalaxySimulation();
+            if (pendingGalaxyValues) module.updateGalaxySimulation(pendingGalaxyValues);
+        }).catch(() => {});
     };
 
-    const observer = new IntersectionObserver((entries) => {
+    if (!('IntersectionObserver' in window)) {
+        start();
+        return;
+    }
+
+    observer = new IntersectionObserver((entries) => {
         if (entries.some((entry) => entry.isIntersecting)) start();
     }, { rootMargin: '600px 0px' });
 
     observer.observe(section);
 
     // Safety net: never leave the simulation uninitialised for the whole visit.
-    const fallback = setTimeout(start, 8000);
+    fallback = setTimeout(start, 8000);
 }
 
 function _initNonCritical() {
     _initGalaxyWhenVisible();
-    initGalaxyLegendHandlers();
 
     document.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-action="fullscreen-preset"]');
-        if (btn) {
+        if (btn && galaxyApi) {
             const presetName = btn.getAttribute('data-preset');
-            if (presetName) applyPresetFromFullscreen(presetName);
+            if (presetName) galaxyApi.applyPresetFromFullscreen(presetName);
         }
     });
 
     document.addEventListener('input', (e) => {
         const fsSlider = e.target.closest('[data-action="fs-param"]');
-        if (fsSlider) {
+        if (fsSlider && galaxyApi) {
             const paramId = fsSlider.getAttribute('data-param-id');
-            if (paramId) updateParamFromFullscreen(paramId, fsSlider.value);
+            if (paramId) galaxyApi.updateParamFromFullscreen(paramId, fsSlider.value);
         }
     });
 
     document.querySelectorAll('[data-action="fs-galaxy-rotation"]').forEach(el => {
-        el.addEventListener('input', (e) => updateGalaxyRotation(e.currentTarget.value));
+        el.addEventListener('input', (e) => galaxyApi?.updateGalaxyRotation(e.currentTarget.value));
     });
     document.querySelectorAll('[data-action="fs-galaxy-tilt"]').forEach(el => {
-        el.addEventListener('input', (e) => updateGalaxyTilt(e.currentTarget.value));
+        el.addEventListener('input', (e) => galaxyApi?.updateGalaxyTilt(e.currentTarget.value));
     });
     document.querySelectorAll('[data-action="fs-galaxy-zoom"]').forEach(el => {
-        el.addEventListener('input', (e) => updateGalaxyZoom(e.currentTarget.value));
+        el.addEventListener('input', (e) => galaxyApi?.updateGalaxyZoom(e.currentTarget.value));
     });
     document.querySelectorAll('[data-action="fs-galaxy-star-size"]').forEach(el => {
-        el.addEventListener('input', (e) => updateGalaxyStarSize(e.currentTarget.value));
+        el.addEventListener('input', (e) => galaxyApi?.updateGalaxyStarSize(e.currentTarget.value));
     });
     document.querySelectorAll('[data-action="galaxy-reset-view"]').forEach(el => {
-        el.addEventListener('click', resetGalaxyView);
+        el.addEventListener('click', () => galaxyApi?.resetGalaxyView());
     });
 }
 

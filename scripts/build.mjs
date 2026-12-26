@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { transform } from 'esbuild';
+import { build as esbuild, transform } from 'esbuild';
 import { DATASETS } from '../src/js/core/science.js';
 
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -27,6 +27,32 @@ await cp(src, dist, { recursive: true });
 for (const script of ['scripts/generate-es.mjs', 'scripts/generate-content.mjs']) {
     execFileSync(process.execPath, [script], { cwd: root, stdio: 'inherit' });
 }
+
+/**
+ * Inline the CSS partials into one stylesheet so the browser does not have to
+ * follow a chain of @import requests before it can paint.
+ */
+async function bundleCss() {
+    await esbuild({
+        entryPoints: [path.join(src, 'css', 'index.css')],
+        bundle: true,
+        minify: true,
+        outdir: path.join(dist, 'css'),
+        entryNames: 'index',
+        assetNames: '../assets/fonts/[name]',
+        loader: { '.woff2': 'file' },
+        logLevel: 'silent'
+    });
+
+    // The partials are now inlined; do not ship duplicate copies.
+    for await (const file of walk(path.join(dist, 'css'))) {
+        if (path.resolve(file) !== path.resolve(dist, 'css', 'index.css')) {
+            await rm(file);
+        }
+    }
+}
+
+await bundleCss();
 
 /**
  * NASA's Exoplanet Archive does not send CORS headers, so the browser cannot

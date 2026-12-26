@@ -34,12 +34,14 @@ function lastUpdatedFor(relativePath) {
     }
 }
 
-const ARTICLE_UPDATED = [
-    lastUpdatedFor('content/articles.mjs'),
-    lastUpdatedFor('content/methodology.mjs'),
-    lastUpdatedFor('src/js/core/science.js')
-].sort().at(-1);
 const HOME_UPDATED = lastUpdatedFor('src/index.html');
+
+/** Per-article dates, with the editorial fallback for articles without them. */
+function articleDates(article) {
+    const published = article.published || LAST_UPDATED;
+    const updated = article.updated || published;
+    return { published, updated };
+}
 
 const TELESCOPE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                         <path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44" />
@@ -51,25 +53,34 @@ const TELESCOPE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 2
                         <circle cx="12" cy="13" r="2" />
                     </svg>`;
 
-const GA = `    <!-- Google tag (gtag.js) — production host only, so local previews never pollute the property -->
+const GA = `    <!-- Google tag (gtag.js) — production host only, deferred off the critical path -->
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        if (location.hostname === 'mendiak.github.io') {
-            var gaScript = document.createElement('script');
-            gaScript.async = true;
-            gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZXLS14C7VJ';
-            document.head.appendChild(gaScript);
+        (function () {
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+            gtag('js', new Date());
             gtag('config', 'G-ZXLS14C7VJ');
-        }
-    </script>`;
 
-const FONTS = `    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-        rel="stylesheet" media="print" onload="this.media='all'">`;
+            if (location.hostname !== 'mendiak.github.io') return;
+
+            var loaded = false;
+            function loadAnalytics() {
+                if (loaded) return;
+                loaded = true;
+                var script = document.createElement('script');
+                script.async = true;
+                script.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZXLS14C7VJ';
+                document.head.appendChild(script);
+            }
+
+            ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (name) {
+                window.addEventListener(name, loadAnalytics, { once: true, passive: true });
+            });
+            window.addEventListener('load', function () {
+                setTimeout(loadAnalytics, 3500);
+            });
+        })();
+    </script>`;
 
 function escapeAttribute(value) {
     return value
@@ -411,6 +422,7 @@ function renderJsonLd(article, lang, canonical) {
             url: reference.url
         }));
 
+    const { published, updated } = articleDates(article);
     const graph = [
         {
             '@type': 'Article',
@@ -418,8 +430,8 @@ function renderJsonLd(article, lang, canonical) {
             headline: copy.h1,
             description: copy.description,
             inLanguage: lang,
-            datePublished: ARTICLE_UPDATED,
-            dateModified: ARTICLE_UPDATED,
+            datePublished: published,
+            dateModified: updated,
             articleSection: copy.eyebrow,
             author: {
                 '@type': 'Person',
@@ -500,10 +512,11 @@ function renderPage(article, lang) {
     const xDefault = pagePath('en', article.slugs.en);
     const locale = lang === 'es' ? 'es_ES' : 'en_US';
     const alternateLocale = lang === 'es' ? 'en_US' : 'es_ES';
+    const { published, updated } = articleDates(article);
     const dateLabel = new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-US', {
         month: 'long',
         year: 'numeric'
-    }).format(new Date(`${ARTICLE_UPDATED}T12:00:00Z`));
+    }).format(new Date(`${updated}T12:00:00Z`));
 
     const nav = [
         `<a href="${calcHref}">${strings.calc}</a>`,
@@ -567,7 +580,6 @@ function renderPage(article, lang) {
     <link rel="icon" type="image/svg+xml" href="${prefix}assets/images/favicon.svg" />
     <link rel="icon" type="image/png" sizes="64x64" href="${prefix}assets/images/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="${prefix}assets/images/apple-touch-icon.png" />
-${FONTS}
     <meta name="google-site-verification" content="7tAbK2WB9Cx4uF76izgXcrBdBXVeqDfUd9A97KrLewU" />
 
     <!-- Open Graph / Facebook -->
@@ -592,8 +604,8 @@ ${FONTS}
     <meta name="twitter:image" content="${SITE}/assets/images/og_image.png">
     <meta name="twitter:image:type" content="image/png">
     <meta name="twitter:image:alt" content="${escapeAttribute(copy.h1)}">
-    <meta property="article:published_time" content="${ARTICLE_UPDATED}T00:00:00Z">
-    <meta property="article:modified_time" content="${ARTICLE_UPDATED}T00:00:00Z">
+    <meta property="article:published_time" content="${published}T00:00:00Z">
+    <meta property="article:modified_time" content="${updated}T00:00:00Z">
     <meta property="article:author" content="Mikel Aramendia">
     <meta property="article:section" content="${escapeAttribute(copy.eyebrow)}">
 
@@ -638,7 +650,7 @@ ${jsonLd}
                     <strong>${lang === 'es' ? 'Respuesta rápida' : 'Quick answer'}</strong>
                     <p>${resolveTokens(copy.quickAnswer, lang)}</p>
                 </div>
-                ` : ''}<p class="content-meta">${strings.updated} <time datetime="${ARTICLE_UPDATED}">${dateLabel}</time> &middot; ${copy.readingTime} ${strings.minRead} &middot; ${strings.authorship}</p>
+                ` : ''}<p class="content-meta">${strings.updated} <time datetime="${updated}">${dateLabel}</time> &middot; ${copy.readingTime} ${strings.minRead} &middot; ${strings.authorship}</p>
 
                 <nav class="content-toc" aria-labelledby="toc-title">
                     <h2 id="toc-title">${strings.toc}</h2>
@@ -722,12 +734,13 @@ function renderSitemap() {
     const articleEntries = articles.flatMap((article) => {
         const en = pagePath('en', article.slugs.en);
         const es = pagePath('es', article.slugs.es);
+        const { updated } = articleDates(article);
         return [en, es].map((loc) => `  <url>
     <loc>${loc}</loc>
     <xhtml:link rel="alternate" hreflang="en" href="${en}" />
     <xhtml:link rel="alternate" hreflang="es" href="${es}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${en}" />
-    <lastmod>${ARTICLE_UPDATED}</lastmod>
+    <lastmod>${updated}</lastmod>
   </url>`);
     });
 

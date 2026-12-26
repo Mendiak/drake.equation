@@ -29,7 +29,7 @@ export const ui = {
         related: 'Keep reading',
         updated: 'Updated',
         minRead: 'min read',
-        authorship: 'By Mikel Aramendia',
+        authorship: 'By <a href="https://mendiak.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Mikel Aramendia</a>',
         source: 'Source Code',
         home: 'Home',
         breadcrumb: 'Breadcrumb'
@@ -48,7 +48,7 @@ export const ui = {
         related: 'Sigue leyendo',
         updated: 'Actualizado',
         minRead: 'min de lectura',
-        authorship: 'Por Mikel Aramendia',
+        authorship: 'Por <a href="https://mendiak.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Mikel Aramendia</a>',
         source: 'Código fuente',
         home: 'Inicio',
         breadcrumb: 'Ruta de navegación'
@@ -59,9 +59,11 @@ export const articles = [
     {
         id: 'drake',
         slugs: { en: 'what-is-the-drake-equation', es: 'que-es-la-ecuacion-de-drake' },
+        published: '2026-10-26',
+        updated: '2026-12-26',
         en: {
             short: 'Drake Equation',
-            title: 'The Drake Equation Explained: Formula, Terms and Answer',
+            title: 'Drake Equation: Formula, Terms and Answer Explained',
             description: 'The Drake Equation explained: its formula, what each of the seven terms means, and why the answer ranges from about 10⁻⁷ to a million civilizations.',
             eyebrow: 'Explainer',
             h1: 'What is the Drake Equation?',
@@ -277,9 +279,11 @@ export const articles = [
     {
         id: 'fermi',
         slugs: { en: 'fermi-paradox', es: 'paradoja-de-fermi' },
+        published: '2026-10-26',
+        updated: '2026-12-26',
         en: {
             short: 'Fermi Paradox',
-            title: 'The Fermi Paradox: Where Is Everybody?',
+            title: 'Fermi Paradox: Where Is Everybody? Great Filter Explained',
             description: 'The Fermi Paradox explained: why a galaxy of hundreds of billions of stars looks silent, what the Great Filter means, and which solutions hold up.',
             eyebrow: 'Explainer',
             h1: 'The Fermi Paradox',
@@ -366,7 +370,7 @@ export const articles = [
         },
         es: {
             short: 'Paradoja de Fermi',
-            title: 'La paradoja de Fermi: ¿dónde está todo el mundo?',
+            title: 'Paradoja de Fermi: ¿dónde está todo el mundo?',
             description: 'La paradoja de Fermi explicada: por qué una galaxia con cientos de miles de millones de estrellas parece silenciosa y qué respuestas existen.',
             eyebrow: 'Guía',
             h1: 'La paradoja de Fermi',
@@ -455,9 +459,11 @@ export const articles = [
     {
         id: 'zone',
         slugs: { en: 'habitable-zone', es: 'zona-habitable' },
+        published: '2026-10-26',
+        updated: '2026-12-26',
         en: {
             short: 'Habitable Zone',
-            title: 'The Habitable Zone: Where Liquid Water Can Exist',
+            title: 'Habitable Zone: Where Liquid Water Can Exist',
             description: 'What the habitable zone really means, how astronomers define its inner and outer edges, and why a planet in the zone is only a candidate for life.',
             eyebrow: 'Explainer',
             h1: 'The Habitable Zone',
@@ -643,6 +649,8 @@ export const articles = [
     {
         id: 'seti',
         slugs: { en: 'seti-technosignatures', es: 'seti-y-tecnofirmas' },
+        published: '2026-10-26',
+        updated: '2026-11-05',
         en: {
             short: 'SETI',
             title: 'SETI and Technosignatures: How We Search for Aliens',
@@ -813,6 +821,8 @@ export const articles = [
     {
         id: 'estimates',
         slugs: { en: 'drake-equation-estimates', es: 'estimaciones-ecuacion-de-drake' },
+        published: '2026-11-05',
+        updated: '2026-11-05',
         en: {
             short: 'Estimates',
             title: 'Drake Equation Estimates: How Many Civilizations?',

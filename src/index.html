@@ -15,12 +15,6 @@
     <link rel="alternate" hreflang="es" href="https://mendiak.github.io/drake.equation/es/">
     <link rel="alternate" hreflang="x-default" href="https://mendiak.github.io/drake.equation/">
     <link rel="sitemap" type="application/xml" href="https://mendiak.github.io/drake.equation/sitemap.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style"
-        href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-        rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="./css/index.css">
     <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
     <link rel="icon" type="image/png" sizes="64x64" href="./assets/images/favicon.png" />
@@ -67,7 +61,7 @@
                 "browserRequirements": "Requires JavaScript",
                 "inLanguage": "en",
                 "isAccessibleForFree": true,
-                "dateModified": "2026-10-24",
+                "dateModified": "2026-12-20",
                 "featureList": [
                     "Real-time Drake Equation calculation",
                     "Sensitivity analysis chart",
@@ -193,19 +187,33 @@
         ]
     }
     </script>
-    <!-- Google tag (gtag.js) — production host only, so local previews never pollute the property -->
+    <!-- Google tag (gtag.js) — production host only, deferred off the critical path -->
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        if (location.hostname === 'mendiak.github.io') {
-            var gaScript = document.createElement('script');
-            gaScript.async = true;
-            gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZXLS14C7VJ';
-            document.head.appendChild(gaScript);
+        (function () {
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+            gtag('js', new Date());
             gtag('config', 'G-ZXLS14C7VJ');
-        }
+
+            if (location.hostname !== 'mendiak.github.io') return;
+
+            var loaded = false;
+            function loadAnalytics() {
+                if (loaded) return;
+                loaded = true;
+                var script = document.createElement('script');
+                script.async = true;
+                script.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZXLS14C7VJ';
+                document.head.appendChild(script);
+            }
+
+            ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (name) {
+                window.addEventListener(name, loadAnalytics, { once: true, passive: true });
+            });
+            window.addEventListener('load', function () {
+                setTimeout(loadAnalytics, 3500);
+            });
+        })();
     </script>
 </head>
 
