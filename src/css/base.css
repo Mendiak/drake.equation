@@ -4,7 +4,9 @@
 }
 
 html, body {
-    overflow-x: hidden;
+    /* clip (not hidden) keeps horizontal overflow contained without turning
+       these into scroll containers, which would break position: sticky. */
+    overflow-x: clip;
     max-width: 100vw;
 }
 

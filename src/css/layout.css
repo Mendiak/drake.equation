@@ -8,12 +8,9 @@
     padding: var(--space-md);
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
-}
 
-/* Prevent horizontal scroll */
-body {
-    overflow-x: hidden;
+    /* clip keeps the sticky parameters panel working (see base.css). */
+    overflow-x: clip;
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

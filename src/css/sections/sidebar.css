@@ -479,6 +479,50 @@ button#reset-button span[data-i18n] {
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DESKTOP STICKY PANEL
+   Keep presets and sliders in view while the results scroll.
+   The panel scrolls internally when it is taller than the viewport and
+   releases at the end of .dashboard, before the guides section.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@media (width >= 1024px) {
+    .parameters-panel {
+        position: sticky;
+        top: var(--space-md);
+        align-self: start;
+        max-height: calc(100dvh - (var(--space-md) * 2));
+        overflow: hidden auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgb(0 0 0 / 20%) transparent;
+    }
+
+    .parameters-panel::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .parameters-panel::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .parameters-panel::-webkit-scrollbar-thumb {
+        background: rgb(0 0 0 / 18%);
+        border-radius: var(--radius-full);
+    }
+
+    /* Pin the presets to the top of the panel while its content scrolls. */
+    .parameters-panel .panel-header {
+        position: sticky;
+        top: calc(var(--space-md) * -1);
+        z-index: 2;
+        max-width: none;
+        margin: calc(var(--space-md) * -1) calc(var(--space-md) * -1) var(--space-md);
+        padding: var(--space-md) var(--space-md) var(--space-xs);
+        background: var(--color-bg-surface);
+        border-bottom: var(--border-width) solid var(--color-border);
+    }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    MOBILE RESPONSIVE - Consolidated
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
