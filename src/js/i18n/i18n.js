@@ -5,11 +5,17 @@ const _params = new URLSearchParams(window.location.search);
 const _urlLang = _params.get('lang');
 
 // Legacy/param URLs (?lang=es) now have their own static page: redirect once.
-if ((_urlLang === 'en' || _urlLang === 'es') && _urlLang !== PAGE_LANG) {
-    const target = new URL(PAGE_LANG === 'es' ? '../' : './es/', window.location.href);
+// This also strips a redundant ?lang matching the page's own language so the
+// parameter version never competes with the canonical URL in Search.
+if (_urlLang === 'en' || _urlLang === 'es') {
+    const target = _urlLang === PAGE_LANG
+        ? new URL(window.location.href)
+        : new URL(PAGE_LANG === 'es' ? '../' : './es/', window.location.href);
     _params.delete('lang');
     target.search = _params.toString();
-    window.location.replace(target.toString());
+    if (target.href !== window.location.href) {
+        window.location.replace(target.toString());
+    }
 }
 
 let currentLang = PAGE_LANG;

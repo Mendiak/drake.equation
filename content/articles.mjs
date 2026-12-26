@@ -61,8 +61,8 @@ export const articles = [
         slugs: { en: 'what-is-the-drake-equation', es: 'que-es-la-ecuacion-de-drake' },
         en: {
             short: 'Drake Equation',
-            title: 'Drake Equation Explained: What the 7 Terms Actually Mean',
-            description: 'The Drake Equation explained term by term: its 1961 origin, what each of the seven factors means, and why honest estimates span one to millions.',
+            title: 'The Drake Equation Explained: Formula, Terms and Answer',
+            description: 'The Drake Equation explained: its formula, what each of the seven terms means, and why the answer ranges from about 10⁻⁷ to a million civilizations.',
             eyebrow: 'Explainer',
             h1: 'What is the Drake Equation?',
             lead: 'In 1961 an astronomer wrote seven terms on a blackboard. Together they turn a vague question — are we alone? — into a list of things we can actually argue about. The <a href="{{calc}}">Drake Equation calculator</a> turns those seven terms into sliders you can test yourself.',
@@ -153,13 +153,21 @@ export const articles = [
                 {
                     q: 'Which term is the most uncertain?',
                     a: 'The biological and sociological terms — f_l, f_i, f_c and L. Astronomy can constrain the first three terms; the rest currently rest on reasoning rather than data.'
+                },
+                {
+                    q: "What is Drake's equation formula?",
+                    a: 'N = R* × fp × ne × fl × fi × fc × L: the star formation rate multiplied by the fraction of stars with planets, the number of habitable planets per system, the fractions where life, intelligence and technology appear, and the time a civilization stays detectable.'
+                },
+                {
+                    q: 'What is the answer to the Drake Equation?',
+                    a: 'There is no single answer. Plausible inputs give anything from about 10⁻⁷ to 10⁶ communicative civilizations in the Milky Way; the modern estimate used by this calculator is 0.3, which makes being alone the more likely outcome with current data.'
                 }
             ]
         },
         es: {
             short: 'Ecuación de Drake',
-            title: '¿Qué es la Ecuación de Drake? Guía clara',
-            description: 'La Ecuación de Drake explicada: su origen en 1961, qué significa cada uno de sus siete términos y por qué el resultado abarca de una civilización a millones.',
+            title: 'Ecuación de Drake: qué es, fórmula y resultado',
+            description: 'La Ecuación de Drake explicada: qué es, su fórmula de 1961, cada uno de sus siete términos y por qué el resultado va de una civilización a millones.',
             eyebrow: 'Guía',
             h1: '¿Qué es la Ecuación de Drake?',
             lead: 'En 1961 un astrónomo escribió siete términos en una pizarra. Juntos convierten una pregunta vaga —¿estamos solos?— en una lista de cosas sobre las que sí podemos discutir. La <a href="{{calc}}">calculadora de la Ecuación de Drake</a> convierte esos siete términos en controles que puedes probar tú mismo.',
@@ -250,6 +258,18 @@ export const articles = [
                 {
                     q: '¿Cuál es el término más incierto?',
                     a: 'Los términos biológicos y sociológicos: f_l, f_i, f_c y L. La astronomía puede acotar los tres primeros; el resto depende hoy de razonamientos más que de datos.'
+                },
+                {
+                    q: '¿Cuál es la fórmula de la Ecuación de Drake?',
+                    a: 'N = R* × fp × ne × fl × fi × fc × L: el ritmo de formación de estrellas multiplicado por la fracción de estrellas con planetas, el número de planetas habitables por sistema, las fracciones donde aparecen vida, inteligencia y tecnología, y el tiempo que una civilización permanece detectable.'
+                },
+                {
+                    q: '¿Cuál es el resultado de la Ecuación de Drake?',
+                    a: 'No hay un resultado único. Con valores plausibles, N va de unas 10⁻⁷ a 10⁶ civilizaciones comunicativas en la Vía Láctea; la estimación moderna que usa esta calculadora es 0,3, lo que hace que estar solos sea el resultado más probable con los datos actuales.'
+                },
+                {
+                    q: '¿Qué es la fracción de estrellas con planetas de la ecuación?',
+                    a: 'Es el término fp: la proporción de estrellas de la Vía Láctea que tienen sistemas planetarios. Los datos de exoplanetas indican que se acerca a 1: los planetas son el resultado habitual de la formación estelar, no una excepción.'
                 }
             ]
         }
@@ -524,7 +544,7 @@ export const articles = [
         es: {
             short: 'Zona habitable',
             title: 'Zona habitable: qué es y por qué no garantiza vida',
-            description: 'Zona habitable explicada: cómo se definen sus bordes, qué estrellas la hacen posible y por qué estar en ella es solo un candidato, no prueba de vida.',
+            description: 'Zona habitable (o zona de habitabilidad) explicada: cómo se definen sus bordes, qué estrellas la hacen posible y por qué estar en ella no garantiza vida.',
             eyebrow: 'Guía',
             h1: 'La zona habitable',
             lead: 'Es la franja alrededor de una estrella donde un planeta rocoso podría mantener agua líquida en su superficie. Es un buen primer filtro y una mala garantía. Descubre cómo alimenta la <a href="{{calc}}">calculadora de la Ecuación de Drake</a> a través del término n<sub>e</sub>.',
@@ -604,6 +624,18 @@ export const articles = [
                 {
                     q: '¿Puede existir vida fuera de la zona habitable?',
                     a: 'Sí. Los océanos subterráneos de lunas heladas son el ejemplo obvio. La zona clásica supone vida en superficie, que es más fácil de detectar a distancia.'
+                },
+                {
+                    q: '¿Qué es la zona de habitabilidad?',
+                    a: 'Es otro nombre para la zona habitable: la franja de distancias alrededor de una estrella donde un planeta rocoso con una atmósfera adecuada podría mantener agua líquida en su superficie.'
+                },
+                {
+                    q: '¿Dónde está la zona habitable del sistema solar?',
+                    a: 'Alrededor del Sol, la zona habitable conservadora se extiende aproximadamente entre 0,95 y 1,7 unidades astronómicas. Venus queda fuera por el lado caliente; la Tierra y Marte están dentro.'
+                },
+                {
+                    q: '¿Qué es la zona habitable de una estrella?',
+                    a: 'Es la región a su alrededor donde la radiación permite agua líquida en la superficie de un planeta rocoso. Su distancia depende de la luminosidad: está muy cerca en las enanas rojas y mucho más lejos en las estrellas masivas.'
                 }
             ]
         }
